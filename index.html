@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorem Ipsum Generator</title>
+</head>
+<style>
+    * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins' , sans-serif;
+    }
+
+    .app-title {
+        background-color: #ff3693;
+        padding: 2em 0;
+        text-transform: uppercase;
+        text-align: center;
+        color: white;
+    }
+
+    .input-wrapper {
+        font-size: 1.2em;
+        width: 17em;
+        position: relative;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2em;
+    }
+
+    .input-wrapper {
+        margin-top: 1em;
+    }
+
+    .input-wrapper input {
+        font-size: 1em;
+        width: 4em;
+        padding: 0.8em;
+        border-radius: 0.5em;
+        border: 2px solid #202020;
+    }
+
+    .input-wrapper button {
+        font-size: 1em;
+        padding: 0.8em 1em;
+        background-color: #ff3693;
+        border: none;
+        outline: none;
+        border-radius: 0.5em;
+        color: white;
+    }
+
+    #para {
+        text-align: justify;
+        color: #303030;
+        line-height: 1.8em;
+    }
+
+    br {
+        content: "" !important;
+        display: block !important;
+        margin-top: 1em !important;
+    }
+</style>
+<body>
+    <h1 class="app-title">Lorem Ipsum Generator</h1>
+    <div class="container">
+        <div class="input-wrapper">
+            <input type="number" id="no-of-para" value="2" />
+            <button id="generate-btn">Generate</button>
+            <button id="copy-btn">Copy</button>
+        </div>
+        <div id="para"></div>
+    </div>
+    <script>
+        const apiKey = "3CW0EEaKqZxMkpqa5z0JxPOvnU45qCmkVrr43jXU";
+        let generateBtn = document.getElementById("generate-btn");
+        let copyBtn = document.getElementById("copy-btn");
+        let paraDisplay = document.getElementById("para");
+        let options = {
+            method: "GET",
+            headers: { "x-api-key": apiKey }, 
+        };
+        let url = "https://api.api-ninjas.com/v1/loremipsum?paragraphs=";
+        let generateParas = () => {
+            let noOfPara = document.getElementById("no-of-para").value;
+            let finalUrl = url + noOfPara;
+            fetch(finalUrl,options)
+            .then(response => response.json())
+            .then((data) => {console.log(data);
+            paraDisplay.innerText = data.text;
+            })
+        }
+        copyBtn.addEventListener("click", () => {
+            navigator.clipboard.writeText(paraDisplay.innerText);
+            alert("Text copied to clipboard");
+        });
+        generateBtn.addEventListener("click", generateParas);
+        window.addEventListener("load", generateParas);
+    </script>
+</body>
+</html>
